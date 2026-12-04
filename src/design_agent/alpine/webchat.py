@@ -669,60 +669,90 @@ def approve(asset_id: str = Form(...), note: str = Form("")) -> dict[str, Any]:
 
 PAGE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpine Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ec;--panel:#fff;--ink:#1d1c1a;--mut:#6b675f;--line:#e2ddd5;--acc:#2f4a3a;--pass:#2e7d4f;--fail:#b3362b;--unc:#a8761a;--na:#8a867e}
-@media (prefers-color-scheme:dark){:root{--bg:#151514;--panel:#1f1e1c;--ink:#ece8e1;--mut:#a39e94;--line:#34322e;--acc:#8fb79c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;z-index:5}
-.in{max-width:820px;margin:auto;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
-h1{font-size:16px;margin:0;letter-spacing:.04em}.tag{font-size:12px;color:var(--mut)}
-main{max-width:820px;margin:auto;padding:16px 16px 190px}
-.msg{display:flex;gap:10px;margin:14px 0}.av{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:600}
-.you .av{background:var(--mut)}.bub{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1;min-width:0}
-.you .bub{background:transparent}.err .bub{border-color:var(--fail)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
-.card{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.card.rec{border-color:var(--acc)}.card.sel{outline:3px solid var(--acc)}
-.card img{width:100%;display:block;cursor:zoom-in}.card .meta{padding:8px;font-size:12px}
-.badge{display:inline-block;font-size:10px;font-weight:600;padding:1px 5px;border-radius:4px;color:#fff;margin:1px}
-.PASS{background:var(--pass)}.FAIL{background:var(--fail)}.UNCERTAIN{background:var(--unc)}.NOT_APPLICABLE{background:var(--na)}
-.issues{margin:6px 0 0;padding-left:16px;color:var(--mut)}
-button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 11px;font:inherit;cursor:pointer}
-button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-footer{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px}
-footer .in{flex-direction:column;align-items:stretch}footer .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-textarea{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px;font:inherit;resize:vertical;min-height:46px}
-select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px;font:inherit}
-.chip{font-size:12px;color:var(--mut)}table.ctx{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}table.ctx td{border-bottom:1px solid var(--line);padding:3px 4px;vertical-align:top}.working{color:var(--mut);margin-left:38px;font-size:13px}
-dialog{border:0;padding:0;background:transparent;max-width:96vw}dialog img{max-width:96vw;max-height:92vh;display:block}
+:root{--bg:#0e1113;--bg2:#14181b;--panel:#191e22;--panel2:#20262b;--ink:#eef1f2;--mut:#8b979e;--line:#2a3238;--acc:#9fd3c7;--acc2:#5fa89a;--pass:#4cc38a;--fail:#ef6b5e;--unc:#e8b04b;--na:#5c676d;--r:16px}
+@media (prefers-color-scheme:light){:root{--bg:#f3f1ed;--bg2:#ebe8e2;--panel:#fff;--panel2:#f6f4f0;--ink:#16191b;--mut:#6a7378;--line:#e1ddd5;--acc:#2f6f62;--acc2:#2f6f62}}
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,color-mix(in srgb,var(--acc) 12%,transparent),transparent),var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.in{max-width:860px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:28px;height:28px}
+h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.14em}.sub{font-size:11px;color:var(--mut);letter-spacing:.04em}
+.tag{font-size:12px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--na)}.dot.ok{background:var(--pass);box-shadow:0 0 8px var(--pass)}
+main{max-width:860px;margin:auto;padding:24px 20px 230px}
+.msg{display:flex;gap:12px;margin:18px 0;animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.av{flex:0 0 30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0e1113;display:grid;place-items:center;font-size:12px;font-weight:700}
+.you{flex-direction:row-reverse}.you .av{background:var(--panel2);color:var(--mut)}
+.bub{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;min-width:0;flex:1;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.you .bub{flex:0 1 auto;max-width:80%;background:color-mix(in srgb,var(--acc) 14%,var(--panel));border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.err .bub{border-color:var(--fail);background:color-mix(in srgb,var(--fail) 10%,var(--panel))}
+.hero{text-align:center;padding:60px 10px 20px}.hero h2{font-size:30px;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}.hero p{color:var(--mut);margin:0 auto;max-width:520px}
+.steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}.steps div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut)}.steps b{color:var(--ink);display:block;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2);transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-2px)}
+.card.rec{border-color:var(--acc)}.card.sel{box-shadow:0 0 0 2px var(--acc)}
+.card .ph{position:relative}.card img{width:100%;display:block;cursor:zoom-in}
+.pill{position:absolute;top:8px;left:8px;background:var(--acc);color:#0e1113;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}
+.card .meta{padding:10px 12px;font-size:12px}.id{font-weight:600;font-size:13px}.mutd{color:var(--mut)}
+.gates{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;padding:2px 7px;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--na)}
+.badge.PASS::before{background:var(--pass)}.badge.FAIL::before{background:var(--fail)}.badge.UNCERTAIN::before{background:var(--unc)}
+.badge.FAIL{border-color:color-mix(in srgb,var(--fail) 50%,var(--line))}
+.next{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--panel2);color:var(--mut)}
+details{margin-top:6px}summary{cursor:pointer;color:var(--mut)}.issues{margin:6px 0 0;padding-left:16px;color:var(--mut)}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:10px;padding:7px 12px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--acc)}button.pri{background:var(--acc);color:#0e1113;border-color:var(--acc)}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+footer{position:fixed;bottom:0;left:0;right:0;padding:0 16px 18px;background:linear-gradient(transparent,var(--bg) 30%)}
+.composer{max-width:820px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:4px}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg label{font-size:12px;padding:5px 10px;border-radius:8px;cursor:pointer;color:var(--mut)}.seg input{display:none}.seg input:checked+span{color:var(--ink)}.seg label:has(input:checked){background:var(--panel2);color:var(--ink)}
+.attach{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:5px 10px;cursor:pointer;font-size:12px;color:var(--mut)}.attach:hover{border-color:var(--acc);color:var(--ink)}
+.attach img{width:28px;height:28px;object-fit:cover;border-radius:6px;display:none}.attach.has img{display:block}
+#file{display:none}
+select{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:10px;padding:6px 8px;font:500 12px Inter,system-ui,sans-serif}
+.inrow{display:flex;gap:8px;align-items:flex-end;padding:4px}
+textarea{flex:1;border:0;background:transparent;color:var(--ink);padding:8px;font:15px Inter,system-ui,sans-serif;resize:none;min-height:44px;max-height:160px;outline:none}
+#send{border-radius:12px;padding:10px 16px}
+.chip{font-size:12px;color:var(--mut)}
+.working{display:flex;align-items:center;gap:10px;color:var(--mut);margin:14px 0 14px 42px;font-size:13px}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+table.ctx{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}table.ctx td{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}table.ctx td:first-child{color:var(--acc);font-weight:600;text-transform:capitalize;white-space:nowrap}
+.st{font-size:10px;padding:1px 6px;border-radius:999px;background:var(--panel2);color:var(--mut)}.st.measured{color:var(--acc)}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}dialog::backdrop{background:rgba(0,0,0,.8)}dialog img{max-width:96vw;max-height:92vh;display:block;border-radius:10px}
+@media (max-width:560px){.hero h2{font-size:24px}.you .bub{max-width:100%}}
 </style></head><body>
-<header><div class="in"><h1>ALPINE STUDIO</h1><span class="tag" id="st">checking keys…</span></div></header>
-<main id="chat"></main>
-<footer><div class="in">
-<div class="ctl" id="startctl"><input type="file" id="file" accept="image/png,image/jpeg,image/webp">
-<select id="shot"><option value="ecommerce">Ecommerce 4:5</option><option value="in_situ">In-situ 3:2</option><option value="editorial">Editorial 4:5</option></select>
-<select id="action"><option value="generate">Generate from it</option><option value="analyse">Analyse it, then edit</option></select>
-<select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option></select><span class="chip">candidates</span></div>
+<header><div class="in"><div class="brand"><svg class="logo" viewBox="0 0 32 32"><path d="M2 27 12 9l5 8 4-6 9 16Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="color:var(--acc)"/></svg><div><h1>ALPINE STUDIO</h1><div class="sub">Face-free technical apparel photography · Ideogram 4.6</div></div></div><span class="tag" id="st">checking…</span></div></header>
+<main id="chat"><div class="hero" id="hero"><h2>Start from one image.</h2><p>Upload a product or photo. The studio analyses posture, light and camera first, then generates or edits in native 4K, checks every quality gate, and waits for your approval.</p>
+<div class="steps"><div><b>1 · Analyse</b>context lock</div><div><b>2 · Generate</b>face-free 4K</div><div><b>3 · Critique</b>8 quality gates</div><div><b>4 · Iterate</b>precise edits</div><div><b>5 · Approve</b>you decide</div></div></div></main>
+<footer><div class="composer">
+<div class="ctl" id="startctl"><label class="attach" id="attach"><img id="prev" alt=""><span id="attname">＋ Attach image</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+<select id="action"><option value="generate">Generate from it</option><option value="analyse">Analyse, then edit</option></select>
+<select id="shot"><option value="ecommerce">Ecommerce · 4:5</option><option value="in_situ">In-situ · 3:2</option><option value="editorial">Editorial · 4:5</option></select>
+<select id="count"><option value="1">1 candidate</option><option value="2" selected>2 candidates</option><option value="3">3 candidates</option><option value="4">4 candidates</option></select></div>
 <div class="ctl" id="iterctl" hidden><span class="chip" id="selinfo"></span>
 <select id="mode"><option value="auto">Studio decides</option><option value="edit">Precise edit</option><option value="regenerate">New candidates</option></select>
-<button id="new">Start over</button></div>
-<div class="ctl"><textarea id="txt" placeholder="Brief, e.g. men's hardshell, autumn drop, relaxed stance, hands at sides"></textarea><button class="pri" id="send">Send</button></div>
+<button id="new">New start</button></div>
+<div class="inrow"><textarea id="txt" rows="1" placeholder="Describe the shot: relaxed stance, hands at sides, autumn drop…"></textarea><button class="pri" id="send">Send ↑</button></div>
 </div></footer>
 <dialog id="zoom" onclick="this.close()"><img id="zimg"></dialog>
 <script>
 const $=id=>document.getElementById(id),chat=$('chat');let session=null,selected=null;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function msg(who,html,cls=''){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=`<div class="av">${who==='you'?'Y':'A'}</div><div class="bub">${html}</div>`;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d}
-function working(t){const w=document.createElement('div');w.className='working';w.textContent=t;chat.appendChild(w);w.scrollIntoView({block:'end'});return w}
+function msg(who,html,cls=''){const h=document.getElementById('hero');if(h)h.remove();const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=`<div class="av">${who==='you'?'Y':'A'}</div><div class="bub">${html}</div>`;chat.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d}
+function working(t){const h=document.getElementById('hero');if(h)h.remove();const w=document.createElement('div');w.className='working';w.innerHTML='<span class="spin"></span>'+esc(t);chat.appendChild(w);w.scrollIntoView({block:'end'});return w}
 function badges(g){return Object.entries(g).map(([k,v])=>`<span class="badge ${v}" title="${k}">${k.replace(/_/g,' ')}</span>`).join('')}
 function select(id,card){selected=id;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.id===id));$('startctl').hidden=true;$('iterctl').hidden=false;$('selinfo').textContent='Working on '+id;$('txt').placeholder='Feedback on '+id+', e.g. "add the chest logo back" or "move to a snowy ridge"'}
-function ctxTable(title,c){const rows=Object.entries(c).map(([s,items])=>items.map((it,i)=>`<tr><td>${i?'':s}</td><td>${esc(it[0])}</td><td>${esc(it[1])}</td><td class="chip">${it[2]}</td></tr>`).join('')).join('');
+function ctxTable(title,c){const rows=Object.entries(c).map(([s,items])=>items.map((it,i)=>`<tr><td>${i?'':s}</td><td>${esc(it[0])}</td><td>${esc(it[1])}</td><td><span class="st ${it[2]}">${it[2]}</span></td></tr>`).join('')).join('');
  msg('agent',`<b>${esc(title)}</b><div class="chip">Photographic Context Lock: what every edit must stay consistent with. measured = computed from pixels, observed/inferred = the vision model.</div><table class="ctx">${rows}</table>`)}
 function render(r){if(r.error){msg('agent',esc(r.text),'err');return}
  if(r.context)ctxTable('Analysis of your image',r.context);
  const d=msg('agent',esc(r.text)+`<div class="chip">Budget left: $${r.budget?r.budget.remaining.toFixed(2):'?'} of $${r.budget?r.budget.limit:'?'}</div><div class="grid"></div>`);const g=d.querySelector('.grid');
  r.cards.forEach(c=>{const e=document.createElement('div');e.className='card'+(c.id===r.recommended?' rec':'');e.dataset.id=c.id;
-  e.innerHTML=`<img src="${c.url}" loading="lazy"><div class="meta"><b>${c.id}</b> · ${c.size}${c.id===r.recommended?' · recommended':''}<br>${badges(c.gates)}<div>next: ${c.decision.replace(/_/g,' ')}</div>${c.summary?`<div>${esc(c.summary)}</div>`:''}<ul class="issues">${c.issues.map(i=>`<li>${i.gate.replace(/_/g,' ')} ${i.verdict}: ${esc(i.text)}</li>`).join('')}</ul><div class="row"></div></div>`;
+  e.innerHTML=`<div class="ph"><img src="${c.url}" loading="lazy">${c.id===r.recommended?'<span class="pill">Recommended</span>':''}</div><div class="meta"><div class="id">${c.id}</div><div class="mutd">${c.size}</div><div class="gates">${badges(c.gates)}</div><span class="next">next · ${c.decision.replace(/_/g,' ')}</span>${c.summary?`<div class="mutd" style="margin-top:6px">${esc(c.summary)}</div>`:''}${c.issues.length?`<details><summary>${c.issues.length} issue(s)</summary><ul class="issues">${c.issues.map(i=>`<li><b>${i.gate.replace(/_/g,' ')}</b> ${i.verdict}: ${esc(i.text)}</li>`).join('')}</ul></details>`:''}<div class="row"></div></div>`;
   e.querySelector('img').onclick=()=>{$('zimg').src=c.url;$('zoom').showModal()};
   const row=e.querySelector('.row');const add=(t,f,p)=>{const b=document.createElement('button');b.textContent=t;if(p)b.className='pri';b.onclick=f;row.appendChild(b)};
   add('Choose',()=>select(c.id),c.id===r.recommended);
@@ -733,16 +763,16 @@ function render(r){if(r.error){msg('agent',esc(r.text),'err');return}
 async function post(url,fd){const res=await fetch(url,{method:'POST',body:fd});if(!res.ok){const t=await res.text();return{error:true,text:t}}return res.json()}
 async function send(text){text=(text??$('txt').value).trim();$('txt').value='';$('send').disabled=true;
  try{if(!session){const f=$('file').files[0];if(!f){msg('agent','Attach a product image first.','err');return}
-  msg('you',`${esc(text||'(no brief)')}<div class="chip">${esc(f.name)} · ${$('shot').value}</div>`,'you');
+  msg('you',`<img src="${URL.createObjectURL(f)}" style="max-width:180px;border-radius:10px;display:block;margin-bottom:6px">${esc(text||'(no brief)')}<div class="chip">${$('action').selectedOptions[0].text} · ${$('shot').selectedOptions[0].text}</div>`,'you');
   const fd=new FormData();fd.append('image',f);fd.append('brief',text);fd.append('shot',$('shot').value);fd.append('count',$('count').value);fd.append('action',$('action').value);
   const w=working('Analysing your image (posture, lighting, camera, garment), compiling a face-free prompt, quoting, generating at 4K and checking every gate… (a minute or two)');const r=await post('/api/start',fd);w.remove();if(r.session)session=r.session;render(r)}
  else{if(!text)return;msg('you',esc(text),'you');const fd=new FormData();fd.append('session_id',session);fd.append('asset_id',selected);fd.append('feedback',text);fd.append('mode',$('mode').value);$('mode').value='auto';
   const w=working('Working on '+selected+'…');const r=await post('/api/iterate',fd);w.remove();render(r)}}
  finally{$('send').disabled=false}}
 async function approveIt(id){if(!confirm('Approve '+id+' for delivery?'))return;const fd=new FormData();fd.append('asset_id',id);const r=await post('/api/approve',fd);msg('you','Approve '+id,'you');msg('agent',esc(r.text))}
-$('send').onclick=()=>send();$('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+$('send').onclick=()=>send();$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;$('prev').src=URL.createObjectURL(f);$('attach').classList.add('has');$('attname').textContent=f.name.length>22?f.name.slice(0,20)+'…':f.name};$('txt').oninput=e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,160)+'px'};$('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
 $('new').onclick=()=>{session=null;selected=null;$('startctl').hidden=false;$('iterctl').hidden=true;$('txt').placeholder='Brief for a new start';msg('agent','Starting over. Attach a product image and write a brief.')};
-fetch('/api/status').then(r=>r.json()).then(s=>{$('st').textContent=`Ideogram 4.6 ${s.ideogram?'ready':'key missing'} · critic ${s.critic?s.critic_model:'off'} · $${s.budget.remaining.toFixed(2)} left`;
+fetch('/api/status').then(r=>r.json()).then(s=>{$('st').innerHTML=`<span><i class="dot ${s.ideogram?'ok':''}"></i>Ideogram 4.6</span><span><i class="dot ${s.critic?'ok':''}"></i>Critic ${s.critic?'Nemotron':'off'}</span><span>$${s.budget.remaining.toFixed(2)} of $${s.budget.limit}</span>`;if(!s.ideogram)msg('agent','<b>IDEOGRAM_API_KEY is not set in .env.</b>','err');return;
  msg('agent','Attach one product image, choose the shot, and write a brief. Every image is face-free and AI-generated. I pick the strongest candidate and propose the next step; you choose, give feedback, and approve.'+(s.ideogram?'':'<br><b>IDEOGRAM_API_KEY is not set in .env.</b>'))});
 </script></body></html>"""
 
