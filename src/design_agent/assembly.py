@@ -44,7 +44,6 @@ from design_agent.middleware.learning_tools import LearningToolsMiddleware
 from design_agent.middleware.look import LookMiddleware
 from design_agent.middleware.looks_tools import LooksToolsMiddleware, sandbox_exec_for
 from design_agent.middleware.meter import StaggerMiddleware
-from design_agent.middleware.paper_scope import PaperScopeMiddleware
 from design_agent.middleware.pipeline_tools import PipelineToolsMiddleware
 from design_agent.middleware.progress import (
     AsyncHelperProgressMiddleware,
@@ -78,10 +77,8 @@ from design_agent.tools.delivery import (
 )
 from design_agent.tools.fetch import build_fetch_tool
 from design_agent.tools.mcp import McpServer
-from design_agent.tools.media import build_media_tools
-from design_agent.tools.paper import SERVER as PAPER
-from design_agent.tools.paper import PaperPolicy
 from design_agent.tools.projects import build_project_tools
+from design_agent.tools.studio import build_studio_tools
 from design_agent.tools.traces import build_trace_tools
 from design_agent.workspace.manifest import Manifest, build_manifest
 
@@ -148,7 +145,7 @@ def build_agent_components(
     overrides = dict(role_models or {})
 
     tools: list[BaseTool] = [
-        *build_media_tools(settings, runtime.backend_for),
+        *build_studio_tools(settings, root, runtime.backend_for, runtime.thread_id_for),
         *build_project_tools(runtime.backend_for),
         build_fetch_tool(runtime.backend_for),
         *build_trace_tools(settings, runtime.backend_for, runtime.thread_id_for),
@@ -170,27 +167,10 @@ def build_agent_components(
             settings, "tool_selector", project_root=root
         )
 
-    paper = (
-        PaperPolicy.from_settings(settings) if any(s.name == PAPER for s in mcp_servers) else None
-    )
-
     def guards(
         role: str, *, lead_agent: bool, disclosure: Any
     ) -> list[AgentMiddleware[Any, Any, Any]]:
-        # Paper's policy sits outside disclosure, so search only ever sees admitted Paper tools.
-        scope: list[AgentMiddleware[Any, Any, Any]] = (
-            [
-                PaperScopeMiddleware(
-                    paper,
-                    backend_for=runtime.backend_for,
-                    local_exports=settings.paper_mode == "local",
-                )
-            ]
-            if paper
-            else []
-        )
         return [
-            *scope,
             *model_guards(
                 role=role,
                 lead=lead_agent,

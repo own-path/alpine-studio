@@ -1,0 +1,23 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "class": "evaluative",
+  "results": ["PASS", "FAIL", "UNCERTAIN", "NOT_APPLICABLE"],
+  "blocking": {
+    "product_fidelity": "any critical FAIL blocks approval; any critical UNCERTAIN requires human review",
+    "technical": "non-native-4K, unexpected text, watermark or extra logo blocks approval",
+    "model_consistency": "a material identity deviation from the canonical model blocks approval",
+    "brand_alignment": "FAIL routes back to creative exploration, never to a cosmetic edit",
+    "photography": "FAIL on anatomy (hands, fingers, limbs) blocks approval"
+  },
+  "dimensions": {
+    "brand_alignment": ["lighting", "environment", "casting", "styling", "composition", "brief_match"],
+    "model_consistency": ["face", "hair", "skin", "proportions", "hands", "posture"],
+    "photography": ["composition", "product_prominence", "exposure", "background", "shadows", "realism"],
+    "technical": ["native_4k", "format", "aspect_ratio", "ai_artifacts", "unexpected_text", "extra_logos", "watermark"]
+  },
+  "rules": [
+    "An occluded feature is UNCERTAIN or NOT_APPLICABLE, never FAIL.",
+    "Pixel or colour similarity is a supporting signal only; it never proves fidelity.",
+    "No overall quality score is produced; each criterion stands on its own."
+  ]
+}

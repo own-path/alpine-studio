@@ -1,0 +1,16 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "class": "prescriptive",
+  "principles": [
+    {"id": "cd-product-first", "guidance": "Product truth outranks aesthetics: a beautiful frame that misstates the garment is rejected.", "status": "human_approved_production_rule"},
+    {"id": "cd-purpose", "guidance": "Show the garment solving a problem it was designed for (weather, movement, durability), echoing the documented design philosophy.", "status": "inferred_from_evidence", "evidence": ["src-whoweare"]},
+    {"id": "cd-casting", "guidance": "Cast natural, athletic, believable mountain people; calm, unforced expressions; no fashion-runway posing.", "status": "inferred_from_evidence", "evidence": ["src-whoweare", "src-beta-images"]},
+    {"id": "cd-palette", "guidance": "Muted natural palettes (granite, fog, moss, snow) so the garment colourway reads clearly.", "status": "inferred_from_evidence", "evidence": ["src-beta-images"]},
+    {"id": "cd-no-text", "guidance": "Never ask the image model for type, wordmarks or extra logos; only the real garment's own logo placement is preserved.", "status": "human_approved_production_rule"}
+  ],
+  "concepts": [
+    {"id": "concept-ecom-studio", "category": "ecommerce", "summary": "Technical ecommerce studio: front full-body on the light warm-grey ground, matching the official view set."},
+    {"id": "concept-alpine-documentary", "category": "in_situ", "summary": "Alpine documentary: hood up on a snow-dusted Coast Mountains granite ridge in wind, mid-movement."},
+    {"id": "concept-coastal-granite-editorial", "category": "editorial", "summary": "Minimal granite editorial: still figure beside a wet granite wall in coastal rain, large negative space."}
+  ]
+}

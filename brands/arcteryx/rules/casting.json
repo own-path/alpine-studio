@@ -1,0 +1,9 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "class": "prescriptive",
+  "rules": [
+    {"id": "cast-synthetic", "rule": "Models are synthetic identities. Never prompt for, or reference, a real person's likeness, including models in official product photos.", "status": "human_approved_production_rule"},
+    {"id": "cast-identity-refs", "rule": "Every on-model generation passes the canonical portrait or full-body image as a reference; seeds are never trusted for identity.", "status": "human_approved_production_rule"},
+    {"id": "cast-measurements", "rule": "Height and size are casting specifications, never claims measured from a generated photo.", "status": "human_approved_production_rule"}
+  ]
+}

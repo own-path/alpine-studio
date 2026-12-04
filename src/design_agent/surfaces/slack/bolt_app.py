@@ -208,7 +208,6 @@ async def serve(project_root: Path, settings: Settings) -> None:
     from design_agent.runtime.persistence import open_persistence, workspace_of
     from design_agent.surfaces.slack import BoltSlackResolver, SlackSurface
     from design_agent.tools.mcp import load_mcp_tools, servers_for_runtime
-    from design_agent.tools.paper import PaperPolicy, admit_paper_tools
 
     if settings.slack_bot_token is None:
         raise SystemExit("SLACK_BOT_TOKEN is not set")
@@ -219,7 +218,7 @@ async def serve(project_root: Path, settings: Settings) -> None:
     servers = servers_for_runtime(project_root, settings, "self_hosted")
     loaded = await load_mcp_tools(servers)
     servers = [s for s in servers if s.name not in loaded.failed]
-    tools = admit_paper_tools(loaded.tools, PaperPolicy.from_settings(settings))
+    tools = loaded.tools
     workspace = workspace_of(settings, project_root)
     async with open_persistence(settings, workspace) as (checkpointer, store):
         runtime = build_local_runtime(

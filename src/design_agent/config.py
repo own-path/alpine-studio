@@ -11,7 +11,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 RuntimeName = Literal["local", "mda", "self_hosted"]
 SandboxChoice = Literal["auto", "mda", "langsmith", "docker", "host"]
-PaperMode = Literal["off", "local", "bridged"]
 SlackTransport = Literal["socket_mode", "http"]
 CacheTtl = Literal["5m", "1h", "off"]
 
@@ -174,40 +173,21 @@ class Settings(BaseSettings):
     brand_path: Path = Path("workspace/brand")
     private_fonts_dir: Path = Path("private-fonts")
 
-    # Media providers (host tools; keys never enter the sandbox)
-    image_model: str | None = None
-    """`openai:<id>`, `google:<id>` or a plain id; unset, the reachable provider's default."""
-    image_base_url: str | None = None
-    """An OpenAI-compatible images endpoint (`…/v1`); its key is the variable `image_api_key_env`
-    names, and only it goes there."""
-    image_api_key_env: str | None = None
-    elevenlabs_api_key: SecretStr | None = Field(
-        default=None, validation_alias=_alias("ELEVENLABS_API_KEY")
+    # Alpine Studio image engine (host tools; keys never enter the sandbox)
+    ideogram_api_key: SecretStr | None = Field(
+        default=None, validation_alias=_alias("IDEOGRAM_API_KEY")
     )
-    groq_api_key: SecretStr | None = Field(default=None, validation_alias=_alias("GROQ_API_KEY"))
+    """The only image provider: native Ideogram 4.6 generate and precise-edit."""
+    alpine_brand_dir: Path = Field(
+        default=Path("brands/arcteryx"), validation_alias=_alias("ALPINE_BRAND_DIR")
+    )
+    alpine_campaign_root: Path = Field(
+        default=Path("workspace/campaigns"), validation_alias=_alias("ALPINE_CAMPAIGN_ROOT")
+    )
+    alpine_campaign_budget_usd: float = Field(
+        default=25.0, gt=0, validation_alias=_alias("ALPINE_CAMPAIGN_BUDGET_USD")
+    )
     exa_api_key: SecretStr | None = Field(default=None, validation_alias=_alias("EXA_API_KEY"))
-
-    # Paper
-    paper_mode: PaperMode = Field(default="off", validation_alias=_alias("PAPER_MODE"))
-    paper_mcp_url: str | None = Field(default=None, validation_alias=_alias("PAPER_MCP_URL"))
-    paper_bridge_token: SecretStr | None = Field(
-        default=None, validation_alias=_alias("PAPER_BRIDGE_TOKEN")
-    )
-    paper_brand_file_id: str | None = Field(
-        default=None, validation_alias=_alias("PAPER_BRAND_FILE_ID")
-    )
-    paper_drafts_file_id: str | None = Field(
-        default=None, validation_alias=_alias("PAPER_DRAFTS_FILE_ID")
-    )
-    paper_team_id: str | None = Field(default=None, validation_alias=_alias("PAPER_TEAM_ID"))
-    paper_allow_deletes: bool = Field(default=False, validation_alias=_alias("PAPER_ALLOW_DELETES"))
-    paper_allow_token_writes: bool = Field(
-        default=False, validation_alias=_alias("PAPER_ALLOW_TOKEN_WRITES")
-    )
-    paper_allow_reorg: bool = Field(default=False, validation_alias=_alias("PAPER_ALLOW_REORG"))
-    paper_allow_generation: bool = Field(
-        default=False, validation_alias=_alias("PAPER_ALLOW_GENERATION")
-    )
 
     # Behavior switches
     enable_progress: bool = True
@@ -297,26 +277,17 @@ class Settings(BaseSettings):
         "learning_model_api_key_env",
         "learning_model_max_output_tokens",
         "learning_model_kwargs",
-        "image_model",
-        "image_base_url",
-        "image_api_key_env",
         "sandbox_snapshot",
         "slack_background_color",
         "trace_host",
-        "paper_mcp_url",
-        "paper_brand_file_id",
-        "paper_drafts_file_id",
-        "paper_team_id",
         "job_budget_usd",
         "anthropic_api_key",
         "openai_api_key",
         "google_api_key",
         "langsmith_api_key",
         "langsmith_gateway_api_key",
-        "elevenlabs_api_key",
-        "groq_api_key",
         "exa_api_key",
-        "paper_bridge_token",
+        "ideogram_api_key",
         "slack_bot_token",
         "slack_app_token",
         "slack_signing_secret",

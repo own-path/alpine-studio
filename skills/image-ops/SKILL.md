@@ -1,12 +1,12 @@
 ---
 name: image-ops
-description: Deterministic pixel work on an existing image with sharp, Photoshop's image menu in code (resize, crop, rotate, tint, trim, flatten, pad, composite with blend modes, convert, compress, read metadata). Not for new pictures or branded layouts.
+description: Deterministic pixel work on an approved image with sharp (resize, crop, rotate, convert, compress, read metadata) for delivery exports such as the 4:5 1350x1710 ecommerce crop. Not for new pictures or fixes, which go through Ideogram precise edit.
 ---
 
 # image-ops
 
 One CLI, ops applied left to right. Colours are `#rrggbb` or a brand token from the active brand
-pack (`--brand-color-paper`), so a tint or a pad stays on brand without copying hex values.
+pack, so a pad stays on brand without copying hex values.
 
 ```bash
 IMG="node /workspace/skills/image-ops/scripts/img.mjs"
@@ -34,38 +34,26 @@ ops); 2 bad arguments, a missing file or token, or no render toolchain (report i
 blindly).
 
 ```bash
-# a link-card hero from a big PNG, optimized
-$IMG attachments/hero.png projects/<slug>/renders/hero.webp --resize 1200x627:cover --to webp --quality 82
-# put a supplied mark on a photo, bottom right, then check what came out
-$IMG projects/<slug>/photo.jpg projects/<slug>/renders/photo-marked.jpg \
-  --composite /workspace/brand/logos/mark.svg@1792,952
+# the ecommerce delivery crop from an approved 4K master (never overwrite the master)
+$IMG /workspace/campaign/can-1a2b3c.png /workspace/campaign/exports/beta-ecom-front.jpg \
+  --resize 1350x1710:cover --to jpeg --quality 90
 ```
 
 ## Judgment
 
-- **Upscaling adds no detail.** Interpolation invents no frequency content, and a deck or a browser
-  already interpolates when it scales an image. When someone asks for "hi-res" or "sharper", rebuild
-  the artwork as HTML or SVG (`stills`, `data-viz`) instead of resizing up.
-- **Never resample a diagram with hairline connectors to fit a layout.** A 2 px stroke smears under
-  any resample. Keep the art at scale 1 and size the canvas around it with `--extend`.
-- **A new aspect fills the new frame.** Recompose the layout at the target ratio (`stills` renders
-  each size from HTML) rather than letterboxing, padding or stretching. Pad only to put untouched art
-  on a bigger canvas, centred on the ink, not the frame: measure the ink's bounding box and split the
-  pad so the ink lands centred. Check first that the source's edge columns are one flat ground colour
-  (min equals max); a gradient ground needs a per-row fill, not a flat pad.
-- **Logos come from the brand pack** (`/workspace/brand/logos/`, usage in `brand.toml`): minimum
-  width, clear space and the colourway for the ground. Never stretch, recolour or rebuild a mark.
-- **Look at the result.** `node /workspace/tools/review-thumb.mjs <output>` and `look` at the thumb;
-  for a pixel-level fix, compare zoomed crops (`visual-verify`).
+- **Exports derive from an approved 4K master.** Never upscale, and never treat an export as a new
+  master; the asset record keeps the lineage.
+- **Fix in the image model, not with filters.** A wrong colour, a missing glove or an extra logo is a
+  precise edit (`alpine-retouching`); image-ops only crops, resizes and converts.
+- **A new aspect is a new crop of the frame,** decided by where the garment sits; never pad, stretch
+  or letterbox a product photograph.
+- **No logos are composited.** The garment's own marks come from the product reference, never pasted.
+- **Look at every export** before it is delivered.
 
-Compositing order, alpha proofs, luminance keying, recolouring a supplied mark, grading a set of
-photos, and the sharp gotchas: [references/alpha-and-compositing.md](references/alpha-and-compositing.md).
+Compositing order, alpha proofs and the sharp gotchas:
+[references/alpha-and-compositing.md](references/alpha-and-compositing.md).
 
 ## When not to use it
 
-- A new picture: the `generate_image` host tool (`image-generation`).
-- A branded layout with copy and the real logo: an HTML still (`stills`).
-- Animated GIFs: `gif-edit`.
-- Removing a background from a photo or video: `hyperframes remove-background` (see `media-use`);
-  a flat ground keys with the luminance key in the reference.
+- A new picture or a repair: `generate_candidates` or `precise_edit` (`alpine-production`).
 - Photoshop-only filters and PSD editing are not available; say so.

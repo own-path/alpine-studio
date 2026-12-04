@@ -1,0 +1,13 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "class": "declarative",
+  "entries": [
+    {"id": "ta-hardshell", "fact": "A 3-layer (3L) hardshell laminates a face fabric, a waterproof-breathable membrane and a backer into one fabric; seams are taped so the shell is waterproof.", "status": "general_domain_knowledge", "confidence": "high"},
+    {"id": "ta-epe", "fact": "GORE-TEX ePE is an expanded polyethylene membrane that is PFC-free; Arc'teryx notes ePE face fabrics may wet out a little sooner without losing waterproofness.", "status": "officially_documented", "evidence": ["src-beta-pdp"], "confidence": "high"},
+    {"id": "ta-stormhood", "fact": "StormHood is Arc'teryx's adjustable hood that pivots with the head to keep peripheral vision; Beta uses a low-profile version with a single pull adjuster.", "status": "officially_documented", "evidence": ["src-beta-pdp"], "confidence": "high"},
+    {"id": "ta-watertight", "fact": "WaterTight zippers use a reverse-coil design that seals without a storm flap; on Beta the front zip is a WaterTight Vislon zip with chin guard.", "status": "officially_documented", "evidence": ["src-beta-pdp"], "confidence": "high"},
+    {"id": "ta-articulation", "fact": "Articulated patterning shapes panels so the garment moves with raised arms without lifting the hem.", "status": "officially_documented", "evidence": ["src-beta-pdp"], "confidence": "high"},
+    {"id": "ta-recco", "fact": "Beta has an embedded RECCO reflector for search and rescue; it is internal and not visible in photographs.", "status": "officially_documented", "evidence": ["src-beta-pdp"], "confidence": "high"},
+    {"id": "ta-layering", "fact": "A shell is the outer layer of a system over base and mid layers; photographs should show regular, not oversized, drape over a base layer.", "status": "inferred_from_evidence", "evidence": ["src-beta-pdp"], "confidence": "medium"}
+  ]
+}

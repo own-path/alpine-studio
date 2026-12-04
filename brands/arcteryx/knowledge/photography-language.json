@@ -1,0 +1,21 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "class": "prescriptive",
+  "note": "Observed patterns from official product imagery, not documented rules. Campaign imagery varies by campaign and is not assumed to share one direction.",
+  "ecommerce": [
+    {"id": "ph-ecom-backdrop", "guidance": "Seamless, very light warm-grey studio ground (sampled around #E9E4DF to #EBE6E1); no gradient colour cast, no props.", "status": "observed_in_official_imagery", "evidence": ["src-beta-images"], "confidence": "high"},
+    {"id": "ph-ecom-frame", "guidance": "Vertical 4:5-ish frame (1350x1710 delivery). Garment shots crop from mid-thigh to just above the head; a separate full-body view exists.", "status": "observed_in_official_imagery", "evidence": ["src-beta-images"], "confidence": "high"},
+    {"id": "ph-ecom-views", "guidance": "Standard view set: front, back, side, profile, hood detail, fabric detail, open flat lay showing interior, full body.", "status": "observed_in_official_imagery", "evidence": ["src-beta-images"], "confidence": "high"},
+    {"id": "ph-ecom-light", "guidance": "Soft, even, high-key diffused light; gentle modelling on fabric folds; no hard shadows; colour true to the garment.", "status": "observed_in_official_imagery", "evidence": ["src-beta-images"], "confidence": "high"},
+    {"id": "ph-ecom-pose", "guidance": "Model faces camera squarely, neutral calm expression, arms relaxed at sides, garment zipped, hood down; pose never hides construction.", "status": "observed_in_official_imagery", "evidence": ["src-beta-images"], "confidence": "high"},
+    {"id": "ph-ecom-styling", "guidance": "Neutral supporting pieces (grey shorts or trousers) so the hero garment carries all colour.", "status": "observed_in_official_imagery", "evidence": ["src-beta-images"], "confidence": "medium"}
+  ],
+  "in_situ": [
+    {"id": "ph-situ-real", "guidance": "Real mountain terrain and real weather; the product is shown doing its job (hood up in wind, spindrift, rain).", "status": "inferred_from_evidence", "evidence": ["src-whoweare"], "confidence": "medium"},
+    {"id": "ph-situ-place", "guidance": "Prefer Coast Mountains of B.C. style terrain: granite, glaciers, temperate rainforest, alpine ridges.", "status": "inferred_from_evidence", "evidence": ["src-whoweare"], "confidence": "medium"},
+    {"id": "ph-situ-athlete", "guidance": "Athlete mid-movement, unposed, photojournalistic; the garment is the brightest or cleanest element in frame.", "status": "unverified_hypothesis", "evidence": [], "confidence": "low"}
+  ],
+  "editorial": [
+    {"id": "ph-edit-restraint", "guidance": "Restrained, minimal composition; large negative space; muted natural palette; one clear idea per frame.", "status": "inferred_from_evidence", "evidence": ["src-whoweare"], "confidence": "medium"}
+  ]
+}

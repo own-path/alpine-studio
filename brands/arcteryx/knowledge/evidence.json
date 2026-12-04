@@ -1,0 +1,29 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "sources": [
+    {
+      "source_id": "src-whoweare",
+      "url": "https://arcteryx.com/explore/whoweare",
+      "title": "Who we are (Arc'teryx official)",
+      "retrieved": "2026-12-04",
+      "extraction": "page text read by the knowledge researcher; facts paraphrased, no long quotes",
+      "trust": "official"
+    },
+    {
+      "source_id": "src-beta-pdp",
+      "url": "https://arcteryx.com/ca/en/shop/mens/beta-jacket-0511",
+      "title": "Beta Jacket Men's product page (Arc'teryx Canada)",
+      "retrieved": "2026-12-04",
+      "extraction": "product description, Features & Specs and Materials sections read as text",
+      "trust": "official"
+    },
+    {
+      "source_id": "src-beta-images",
+      "url": "https://images.arcteryx.com/details/1350x1710/S26-X000010511-Beta-Jacket-Headwaters-*.jpg",
+      "title": "Beta Jacket Headwaters product imagery (front, back, side, hood, flat, fabric, full body, profile)",
+      "retrieved": "2026-12-04",
+      "extraction": "visual inspection of official product photographs; cached locally, never committed",
+      "trust": "official_imagery"
+    }
+  ]
+}

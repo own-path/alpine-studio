@@ -274,19 +274,6 @@ def _check_mda_deploy(root: Path, settings: Settings | None = None) -> Check:
     return Check("mda-deploy", status, detail)
 
 
-def _check_paper(settings: Settings) -> Check:
-    from design_agent.tools.paper import PaperConfigError, paper_server
-
-    if settings.paper_mode == "off":
-        return Check("paper", "ok", "off: boards render in the sandbox")
-    try:
-        server = paper_server(settings, runtime="local")
-    except PaperConfigError as error:
-        return Check("paper", "fail", str(error))
-    where = server.url if server is not None and server.url else "stdio `paper mcp`"
-    return Check("paper", "ok", f"{settings.paper_mode} via {where}")
-
-
 def _check_mcp(root: Path) -> Check:
     from design_agent.tools.mcp import McpConfigError, declared_servers
 
@@ -316,7 +303,6 @@ def run_checks(settings: Settings, root: Path) -> list[Check]:
         _check_mda_project(root),
         _check_mda_deploy(root, settings),
         _check_mcp(root),
-        _check_paper(settings),
     ]
 
 

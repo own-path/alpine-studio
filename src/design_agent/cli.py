@@ -85,7 +85,6 @@ async def _ask(
     from design_agent.runtime.local import build_local_runtime, final_text
     from design_agent.runtime.persistence import open_persistence, workspace_of
     from design_agent.tools.mcp import load_mcp_tools, servers_for_runtime
-    from design_agent.tools.paper import PaperPolicy, admit_paper_tools
 
     settings = Settings()
     if needed := missing_model_key(settings):
@@ -103,7 +102,6 @@ async def _ask(
             f"MCP server {name} is unavailable this run ({reason}); the rest works.", err=True
         )
     servers = [s for s in servers if s.name not in loaded.failed]
-    loaded.tools = admit_paper_tools(loaded.tools, PaperPolicy.from_settings(settings))
     meter = Meter()
     async with open_persistence(settings, workspace_of(settings, root)) as (checkpointer, store):
         runtime = build_local_runtime(
@@ -380,22 +378,6 @@ def eval_run(
         if (folder / "files").is_dir():
             copy_task_files(folder)
     click.echo(f"Report: {write_report(results, tasks, out_root) / 'README.md'}")
-
-
-@main.command(
-    "paper-bridge",
-    context_settings={
-        "ignore_unknown_options": True,
-        "allow_extra_args": True,
-        "help_option_names": [],
-    },
-)
-@click.pass_context
-def paper_bridge(ctx: click.Context) -> None:
-    """Serve this machine's Paper Desktop to a remote agent behind a bearer token (`--help`)."""
-    from design_agent.paper_bridge.__main__ import main as bridge_main
-
-    sys.exit(bridge_main(list(ctx.args)))
 
 
 @main.command("slack")
@@ -677,26 +659,6 @@ def test_sandbox() -> None:
         f"sandbox: {'ok' if result.exit_code == 0 else 'failed'}: {result.output.strip()[-300:]}"
     )
     sys.exit(0 if result.exit_code == 0 else 1)
-
-
-@connectivity.command("paper")
-def test_paper() -> None:
-    from design_agent.tools.mcp import load_mcp_tools
-    from design_agent.tools.paper import PaperConfigError, paper_server
-
-    try:
-        server = paper_server(Settings(), runtime="local")
-    except PaperConfigError as error:
-        click.echo(f"paper: {error}", err=True)
-        sys.exit(1)
-    if server is None:
-        click.echo("paper: off")
-        return
-    loaded = asyncio.run(load_mcp_tools([server]))
-    if loaded.failed:
-        click.echo(f"paper: not reachable ({loaded.failed[server.name]})", err=True)
-        sys.exit(1)
-    click.echo(f"paper: ok, {len(loaded.tools)} tools")
 
 
 @connectivity.command("slack")

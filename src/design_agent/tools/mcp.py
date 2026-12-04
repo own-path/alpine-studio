@@ -1,7 +1,6 @@
 """MCP servers: declared once, loaded per runtime, isolated per server.
 
-Servers are declared in `config/mcp.toml`; Paper adds its own from `PAPER_*` (`tools/paper.py`),
-and `servers_for_runtime` returns both:
+Servers are declared in `config/mcp.toml` and `servers_for_runtime` returns them:
 
     [servers.docs]
     url = "https://docs.example.com/mcp"
@@ -173,13 +172,7 @@ class McpLoad:
 def servers_for_runtime(
     project_root: Path, settings: Settings, runtime: RuntimeName
 ) -> list[McpServer]:
-    """Every MCP server this runtime declares: `config/mcp.toml`'s, then Paper's from `PAPER_*`.
-
-    A Paper setting that cannot be served here leaves Paper out with a warning, never the rest;
-    `tools.paper.paper_server` raises the same reason for `doctor` to show.
-    """
-    from design_agent.tools.paper import SERVER, PaperConfigError, paper_server
-
+    """Every MCP server `config/mcp.toml` declares that this runtime can serve."""
     servers = declared_servers(project_root)
     if runtime != "mda":
         for server in servers:
@@ -195,16 +188,7 @@ def servers_for_runtime(
             else server
             for server in servers
         ]
-    if any(s.name == SERVER for s in servers):
-        raise McpConfigError(
-            f"config/mcp.toml declares `{SERVER}`; Paper is configured with PAPER_MODE instead"
-        )
-    try:
-        paper = paper_server(settings, runtime=runtime)
-    except PaperConfigError as error:
-        _LOGGER.warning("[mcp] %s left out: %s", SERVER, error)
-        return servers
-    return [*servers, paper] if paper is not None else servers
+    return servers
 
 
 def _transport(server: McpServer, env: Mapping[str, str]) -> Any:

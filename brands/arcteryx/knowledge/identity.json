@@ -1,0 +1,13 @@
+{
+  "knowledge_version": "2026.12.04-1",
+  "class": "declarative",
+  "entries": [
+    {"id": "id-origin", "fact": "Founded in 1989 by a group of Vancouver-based climbers as a basement operation; the first products were climbing harnesses and packs.", "status": "officially_documented", "evidence": ["src-whoweare"], "confidence": "high"},
+    {"id": "id-positioning", "fact": "Positions itself as obsessively designed technical gear for mountain athletes, worn when it counts.", "status": "officially_documented", "evidence": ["src-whoweare"], "confidence": "high"},
+    {"id": "id-design-philosophy", "fact": "Every product is meant to serve a purpose and solve a problem: functionality, simplicity and durability in a timeless design.", "status": "officially_documented", "evidence": ["src-whoweare"], "confidence": "high"},
+    {"id": "id-testing", "fact": "Designers, athletes and guide teams work in a direct feedback loop, with in-situ testing in the Coast Mountains of British Columbia.", "status": "officially_documented", "evidence": ["src-whoweare"], "confidence": "high"},
+    {"id": "id-audiences", "fact": "Designs for three mountain athlete communities: climb, snow and trail.", "status": "officially_documented", "evidence": ["src-whoweare"], "confidence": "high"},
+    {"id": "id-culture", "fact": "Internal culture idea 'Leave It Better', tied to responsibility, representation and accessibility.", "status": "officially_documented", "evidence": ["src-whoweare"], "confidence": "high"},
+    {"id": "id-place", "fact": "Official storytelling names real locations and athletes (e.g. Squamish, Pemberton, Helmcken Falls) alongside traditional territory names.", "status": "observed_in_official_material", "evidence": ["src-whoweare"], "confidence": "medium"}
+  ]
+}

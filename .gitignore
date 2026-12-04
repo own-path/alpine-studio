@@ -34,3 +34,4 @@ node_modules/
 .coverage
 coverage.xml
 channels/slack-icon.png
+.venv
