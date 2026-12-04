@@ -320,7 +320,7 @@ class IdeogramClient:
         for key in ("total_cost_usd", "price_usd", "cost_usd", "amount_usd"):
             if key in payload:
                 return float(payload[key])
-        for key in ("total_cost_usd_micros", "price_usd_micros", "cost_usd_micros"):
+        for key in ("usd_micros", "total_cost_usd_micros", "price_usd_micros", "cost_usd_micros"):
             if key in payload:
                 return float(payload[key]) / 1_000_000
         raise IdeogramError(f"unrecognised price quote: {sorted(payload)}")
@@ -401,7 +401,7 @@ class IdeogramClient:
                 if status == "completed":
                     job.status = "completed"
                     job.results = list(payload.get("data") or [])
-                    micros = payload.get("usage_cost_usd_micros")
+                    micros = payload.get("usage_cost_usd_micros", payload.get("usd_micros"))
                     if micros is not None:
                         job.cost_usd = micros / 1_000_000
                         self.budget.reconcile(job.fingerprint, job.cost_usd)
