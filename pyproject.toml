@@ -35,6 +35,9 @@ dependencies = [
     "jsonschema>=4.23,<5",
     # Image clamp, contact sheets and the look tool's resize.
     "pillow>=12,<14",
+    # Local face-free check (Haar cascades; 5.x dropped CascadeClassifier).
+    "opencv-python-headless>=4.10,<5",
+    "numpy>=1.26",
     # Self-hosted API, Paper bridge and the optional local setup console.
     "fastapi>=0.115,<1",
     "uvicorn>=0.35,<1",
@@ -51,6 +54,7 @@ Security = "https://github.com/langchain-ai/design-agent/blob/main/SECURITY.md"
 
 [project.scripts]
 design-agent = "design_agent.cli:main"
+alpine-studio = "design_agent.alpine.webchat:main"
 
 [project.optional-dependencies]
 # Self-hosted path: Postgres persistence and the production ASGI server.

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import threading
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
@@ -80,7 +80,8 @@ class Budget:
     def _save(self) -> None:
         if self.path is None:
             return
-        data = {k: v for k, v in asdict(self).items() if k not in {"path", "_lock"}}
+        data = {"limit_usd": self.limit_usd, "reserved": self.reserved, "submitted": self.submitted,
+                "reconciled": self.reconciled}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
